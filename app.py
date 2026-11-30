@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+from llm_layer import explain_road
 from detector import PotholeDetector
 from severity import classify_severity, road_condition_score
 from report_generator import generate_pdf_report
@@ -160,6 +161,15 @@ if page == "Detection":
             except Exception as e:
                 st.error(f"PDF Generation Error: {e}")
 
+            if st.button("🤖 Generate AI Summary", key="ai_img"):
+                with st.spinner("Asking Gemini..."):
+                    summary = explain_road(total, score, severity, "Image")
+                if summary:
+                    st.subheader("AI Road Summary")
+                    st.write(summary)
+                else:
+                    st.warning("AI summary is unavailable right now. Try again in a few minutes.")
+
     # ===================================================
     # VIDEO TAB
     # ===================================================
@@ -260,6 +270,15 @@ if page == "Detection":
 
             except Exception as e:
                 st.error(f"PDF Generation Error: {e}")
+
+            if st.button("🤖 Generate AI Summary", key="ai_vid"):
+                with st.spinner("Asking Gemini..."):
+                    summary = explain_road(total, score, severity, "Video")
+                if summary:
+                    st.subheader("AI Road Summary")
+                    st.write(summary)
+                else:
+                    st.warning("AI summary is unavailable right now. Try again in a few minutes.")
 
 # ===================================================
 # DASHBOARD PAGE
